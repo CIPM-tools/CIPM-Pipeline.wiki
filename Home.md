@@ -3,7 +3,7 @@ This project is part of the Continuous Integration of Performance Models (CIPM) 
 
 ## Overview
 The following features are supported by this approach:
-* Instrumentation of a Java application to establish a monitoring by means of[Kieker](http://kieker-monitoring.net/)
+* Instrumentation of a Java application to establish monitoring by means of [Kieker](http://kieker-monitoring.net/)
 * Consistency preservation between a Palladio Component Model (PCM) instance and source code (focus on System Model)
 * Consistency preservation between a Palladio Component Model (PCM) instance and a running software system (All model parts supported)
 
