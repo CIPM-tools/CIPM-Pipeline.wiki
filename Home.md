@@ -11,4 +11,5 @@ The code uses [Gradle](https://gradle.org/) as building tool and was developed w
 
 ## Related Publications
 2021: David Monschein, Manar Mazkatli, Robert Heinrich, and Anne Koziolek; Enabling consistency between software artefacts for software adaption and evolution.
+
 2020: Manar Mazkatli, David Monschein, Johannes Grohmann, and Anne Koziolek; Incremental calibration of architectural performance models with parametric dependencies.
