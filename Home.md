@@ -7,7 +7,7 @@ The following features are supported by this approach:
 * Consistency preservation between a Palladio Component Model (PCM) instance and source code (focus on System Model)
 * Consistency preservation between a Palladio Component Model (PCM) instance and a running software system (All model parts supported)
 
-The code uses [Gradle](https://gradle.org/) as building tool and was developed with version 13 of the JDK. In this Wiki we provide general information about the development setup of the Gradle projects and how the evaluation experiments can be carried out.
+The code uses [Gradle](https://gradle.org/) as building tool and was developed with version 13 of the JDK. In this Wiki we provide general information about the structure and the development setup of the Gradle projects and how the evaluation experiments can be carried out.
 
 ## Related Publications
 2021: David Monschein, Manar Mazkatli, Robert Heinrich, and Anne Koziolek; Enabling consistency between software artefacts for software adaption and evolution.
