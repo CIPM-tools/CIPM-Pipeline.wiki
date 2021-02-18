@@ -1,5 +1,5 @@
 ## Welcome
-This project is part of the Continuous Integration of Performance Models (CIPM) approach and enables consistency between system design and adaptive and evolutionary changes.
+This project is part of the Continuous Integration of Performance Models (CIPM) approach and enables consistency between system design and adaptive changes as well as evolutionary changes.
 
 ## Overview
 The following features are supported by this approach:
