@@ -6,7 +6,7 @@ The following steps are necessary to set up a development environment for the pr
 4. Install [Lombok](https://projectlombok.org/) into your Eclipse IDE by downloading the installer from the referenced page and point it to your Eclipse location. More detailed instructions can be found [here](https://howtodoinjava.com/automation/lombok-eclipse-installation-examples/).
 5. Clone this repository.
 6. Import the Gradle projects by selecting the following menu item of Eclipse: File → Import and in the following list select "Existing Gradle project". In the following dialog, point to the directory “cipm.consistency.root” of the cloned repository (step 5).
-7. Finish the import and wait until it is finished. After that, all subprojects should be available and no build errors should be present.
+7. Complete the import and wait until it is finished. After that, all subprojects should be available and no build errors should be present.
 
 # Starting the application
 
