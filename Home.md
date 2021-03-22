@@ -9,6 +9,9 @@ The following features are supported by CIPM:
 
 The code uses [Gradle](https://gradle.org/) as building tool and was developed with version 13 of the JDK. In this Wiki we provide general information about the structure and the development setup of the Gradle projects and how the evaluation experiments can be carried out.
 
+## Wiki Contents
+TODO
+
 ## Related Publications
 **2021**: David Monschein, Manar Mazkatli, Robert Heinrich, and Anne Koziolek; Enabling consistency between software artefacts for software adaption and evolution.
 
