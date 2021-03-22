@@ -8,7 +8,7 @@ The following steps are necessary to set up a development environment for the pr
 6. Import the Gradle projects by selecting the following menu item of Eclipse: File → Import and in the following list select "Existing Gradle project". In the following dialog, point to the directory “cipm.consistency.root” of the cloned repository (step 5).
 7. Complete the import and wait until it is finished. After that, all subprojects should be available and no build errors should occur.
 
-## (II) Starting the application
+## (II) Starting the Application
 
 ***
 **IMPORTANT**
