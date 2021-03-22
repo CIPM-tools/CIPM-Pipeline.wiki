@@ -1,3 +1,4 @@
+# Setup Project using Eclipse and Gradle
 The following steps are necessary to set up a development environment for the project:
 1. Installation of the Java Development Kit (JDK); version 13 is recommended.
 2. Installation of the Eclipse IDE, required features are Gradle and EMF integration. Therefore we recommend to use the "Eclipse IDE for Enterprise Java Developers" and the release "2020-12" (see [Eclipse IDE for Enterprise Java Developers - Release 2020-03](https://www.eclipse.org/downloads/packages/release/2020-12/r/eclipse-ide-enterprise-java-developers)). You should also use the newest version of Gradle (at development time this was 6.4.1) to build the project within Eclipse.
