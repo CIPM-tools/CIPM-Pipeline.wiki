@@ -9,6 +9,11 @@ The following steps are necessary to set up a development environment for the pr
 7. Finish the import and wait until it is finished. After that, all subprojects should be available and no build errors should be present.
 
 # Starting the application
+---
+**IMPORTANT**
+
+Many parts of the implementation depend on the automated validation of the architectural models. The validation requires a running instance of the Headless-PCM Simulator (setup is explained [here](https://github.com/dmonsch/PCM-Headless/wiki)).
+---
 
 ```yaml
 ---
