@@ -2,7 +2,7 @@
 This project is part of the Continuous Integration of Performance Models (CIPM) approach and enables consistency between system design and adaptive changes as well as evolutionary changes.
 
 ## Overview
-The following features are supported by this approach:
+The following features are supported by CIPM:
 * Instrumentation of a Java application to establish monitoring by means of [Kieker](http://kieker-monitoring.net/)
 * Consistency preservation between a Palladio Component Model (PCM) instance and source code (focus on System Model)
 * Consistency preservation between a Palladio Component Model (PCM) instance and a running software system (All model parts supported)
