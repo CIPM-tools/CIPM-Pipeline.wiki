@@ -7,3 +7,43 @@ The following steps are necessary to set up a development environment for the pr
 5. Clone this repository.
 6. Import the Gradle projects by selecting the following menu item of Eclipse: File → Import and in the following list select "Existing Gradle project". In the following dialog, point to the directory “cipm.consistency.root” of the cloned repository (step 5).
 7. Finish the import and wait until it is finished. After that, all subprojects should be available and no build errors should be present.
+
+# Starting the application
+
+```yaml
+---
+project:
+  rootPath: "./"
+  sourceFolders:
+  - "src/main/java"
+models:
+  repositoryPath: "models/teastore/teastore.repository"
+  systemPath: "models/teastore/teastore.system"
+  usagePath: "models/teastore/teastore.usagemodel"
+  allocationPath: "models/teastore/teastore.allocation"
+  envPath: "models/teastore/teastore.resourceenvironment"
+  instrumentationModelPath: "models/teastore/teastore.imm"
+  correspondencePath: "models/teastore/teastore.correspondences"
+  runtimeEnvironmentPath: "models/teastore/teastore.rem"
+entry:
+  slidingWindowSize: 1000
+  slidingWindowTrigger: 180
+vfl:
+  url: "127.0.0.1"
+  port: 8080
+  simulationTime: 1000000
+  measurements: 10000
+  validationShare: 0.1
+calibration:
+  powDepth: 2
+validationPredicates:
+  condition: "AND"
+  value: 0.0
+  rules:
+  - id: "kstest"
+    operator: "less"
+    value: 0.15
+  - id: "avg_rel"
+    operator: "less"
+    value: 0.2
+``` 
