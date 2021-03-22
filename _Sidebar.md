@@ -3,3 +3,6 @@
 
 ## Setup
 [Setup using Gradle](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Setup-using-Gradle)
+
+## Evaluation
+[Evaluation Experiments and Results](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Evaluation)
