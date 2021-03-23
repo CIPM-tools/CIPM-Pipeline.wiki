@@ -7,6 +7,6 @@
 [Setup using Gradle](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Setup-using-Gradle)
 
 ## Evaluation
-[Evaluation Experiments and Results](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Evaluation)
+[Evaluation Goals and Results](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Evaluation)
 
 [Case Study Setup](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Case-Study-Setup)
