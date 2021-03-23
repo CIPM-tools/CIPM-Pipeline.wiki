@@ -6,6 +6,11 @@ The **first step** for setting up both case studies is identical. It is necessar
 3. Execute `gradle prepareDocker` which builds all projects and creates the Docker image files for both case studies.
 
 ## TeaStore Setup
-
+The following steps are necessary to setup the TeaStore case study together with our approach:
+1. Navigate to the "cipm.consistency.tools.evaluation.docker" project within the parent project.
+2. Further navigate to the "teastore" folder.
 
 ## CoCoME Setup
+The following steps are necessary to setup the CoCoME case study together with our approach:
+1. Navigate to the "cipm.consistency.tools.evaluation.docker" project within the parent project.
+2. Further navigate to the "cocome" folder.
