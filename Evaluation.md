@@ -4,8 +4,8 @@ Our evaluation mainly conducted three characteristics of our approach:
     1. Model Accuracy (Comparing the elements within the derived models to reference models)
     2. Prediction Accuracy (Comparing the simulations results of the derived models to monitoring data)
 2. **Monitoring Overhead**
-    1. Cumulated over time (to show that our adaptive monitoring helps to reduce the overhead)
-    2. On a per-service level
+    1. On a per-service level
+    2. Cumulated over time (to show that our adaptive monitoring helps to reduce the overhead)
 3. **Scalability** of the transformations within the pipeline
 
 The results and the instructions for reproducing them were divided into several sub-documentations. These are listed in the following. In addition, we annotated the case study/studies which was/were used.
