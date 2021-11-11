@@ -12,10 +12,10 @@ The results and the instructions for reproducing them were divided into several 
 
 ## Accuracy
 1. At Development-Time
-    1. [Model Accuracy of the System Model Extraction at Development-Time](https://github.com/CIPM-tools/CIPM-Pipeline/blob/master/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/readmes/README-MODEL-ACC-DT.md) [TeaStore, CoCoME]
+    1. [Model Accuracy of the System Model Extraction at Development-Time](https://github.com/CIPM-tools/CIPM-Pipeline/blob/documentation/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/readmes/README-MODEL-ACC-DT.md) [TeaStore, CoCoME]
 2. At Operation-Time
-    1. [Model Accuracy when executing Adaption Scenarios at Operation-Time](https://github.com/CIPM-tools/CIPM-Pipeline/blob/master/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/readmes/README-MODEL-ACC-OT.md) [TeaStore]
-    2. [Prediction Accuracy when executing Adaption Scenarios at Operation-Time](https://github.com/CIPM-tools/CIPM-Pipeline/blob/master/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/readmes/README-PRED-ACC-OT.md) [TeaStore]
+    1. [Model Accuracy when executing Adaption Scenarios at Operation-Time](https://github.com/CIPM-tools/CIPM-Pipeline/blob/documentation/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/readmes/README-MODEL-ACC-OT.md) [TeaStore]
+    2. [Prediction Accuracy when executing Adaption Scenarios at Operation-Time](https://github.com/CIPM-tools/CIPM-Pipeline/blob/documentation/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/readmes/README-PRED-ACC-OT.md) [TeaStore]
 
 ## Overhead
 1. [Monitoring Overhead for a single Service Execution](#) [TeaStore]
