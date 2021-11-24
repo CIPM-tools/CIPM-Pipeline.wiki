@@ -12,6 +12,10 @@ Our evaluation mainly conducted three characteristics of our approach:
 
 The results and the instructions for reproducing them were divided into several sub-documentations. These are listed in the following. In addition, we annotated the case study/studies which was/were used.
 
+Versions of the casestudies used:
+* **CoCoME**: [Cloud variant](https://github.com/cocome-community-case-study/cocome-cloud-jee-platform-migration) - 4 Sep 2018
+* **TeaStore**: [Customized & instrumented version](https://github.com/dmonsch/TeaStore) - based on version 1.3.1
+
 ## Accuracy
 1. At Development-Time
     1. [Model Accuracy of the System Model Extraction at Development-Time](https://github.com/CIPM-tools/CIPM-Pipeline/blob/documentation/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/readmes/README-MODEL-ACC-DT.md) [TeaStore, CoCoME]
