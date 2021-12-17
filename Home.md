@@ -13,8 +13,8 @@ The code uses [Gradle](https://gradle.org/) as building tool and was developed w
 TODO
 
 ## Related Publications
-**2021**: David Monschein, Manar Mazkatli, Robert Heinrich, and Anne Koziolek; Enabling consistency between software artefacts for software adaption and evolution.
+**2021**: David Monschein, Manar Mazkatli, Robert Heinrich, and Anne Koziolek; [Enabling consistency between software artefacts for software adaption and evolution]( https://sdqweb.ipd.kit.edu/publications/pdfs/Monschein_ICSA21.pdf).
 
-**2020**: Manar Mazkatli, David Monschein, Johannes Grohmann, and Anne Koziolek; Incremental calibration of architectural performance models with parametric dependencies.
+**2020**: Manar Mazkatli, David Monschein, Johannes Grohmann, and Anne Koziolek; [Incremental calibration of architectural performance models with parametric dependencies]( https://sdqweb.ipd.kit.edu/publications/pdfs/mazkatli2020a.pdf).
 
-**2018**: Manar Mazkatli and Anne Koziolek; Continuous integration of performance model.
+**2018**: Manar Mazkatli and Anne Koziolek; [Continuous integration of performance model]( https://sdqweb.ipd.kit.edu/publications/pdfs/Mazkatli2018Qudos1.pdf).
