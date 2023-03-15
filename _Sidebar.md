@@ -6,6 +6,9 @@
 ## Setup
 [Setup using Gradle](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Setup-using-Gradle)
 
+## Supplementary Materials
+[Model Conformity](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Evaluation)
+
 ## Evaluation
 [Evaluation Overview](https://github.com/CIPM-tools/CIPM-Pipeline/wiki/Evaluation)
 
