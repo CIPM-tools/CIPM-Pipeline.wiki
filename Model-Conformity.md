@@ -1,1 +1,1 @@
-TODO
+On this page, we provide additional information on the quantification of the equality of two models within the PCM (Palladio Component Model) universe. We use the Jaccard Coefficient (https://en.wikipedia.org/wiki/Jaccard_index) as metric and defined sophisticated equality criteria to be able to apply the JC. 
