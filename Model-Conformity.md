@@ -1,6 +1,6 @@
 On this page, we provide additional information on quantifying the equality of two models within the PCM (Palladio Component Model) universe. We use the Jaccard Coefficient (https://en.wikipedia.org/wiki/Jaccard_index) as a metric and define sophisticated equality criteria to be able to apply the JC. We used the described approach in the following papers:
 
-**2023**: [TODO]
+**2023**: [Manar Mazkatli, David Monschein, Martin Armbruster, Robert Heinrich, Annze Koziolek; [Continuous Integration of Architectural Performance Models with Parametric Dependencies –The Cipm Approach](https://papers.ssrn.com/sol3/papers.cfm?abstract_id=4232759)
 
 **2021**: David Monschein, Manar Mazkatli, Robert Heinrich, and Anne Koziolek; [Enabling consistency between software artefacts for software adaption and evolution]( https://sdqweb.ipd.kit.edu/publications/pdfs/Monschein_ICSA21.pdf).
 
