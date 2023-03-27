@@ -8,7 +8,7 @@ On this page, we provide additional information on quantifying the equality of t
 Since the models are sets of elements, we can also perform intersection and union operations on them. For that, we need to define criteria that indicate whether two elements of the same type are equal. Therefore, we included all model properties in the matching criteria that could potentially influence its behavior during simulations. In particular, references to other model elements are checked by delegating the equality evaluation to the criteria defined for the referenced type. Consequently, it is ensured that the final JC incorporates the structure and the interconnection of different models. The approach is described in more detail below along with the associated code.
 
 ## PCM System Model Comparison
-The following code is part of [PCMSystemComparator Class](https://github.com/CIPM-tools/CIPM-Pipeline/blob/master/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/src/main/java/cipm/consistency/tools/evaluation/accuracy/models/util/PCMSystemComparator.java):
+The following code is part of the [PCMSystemComparator class](https://github.com/CIPM-tools/CIPM-Pipeline/blob/master/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/src/main/java/cipm/consistency/tools/evaluation/accuracy/models/util/PCMSystemComparator.java):
 ```java
 public class PCMSystemComparator {
 
@@ -142,12 +142,152 @@ public class PCMSystemComparator {
 }
 ```
 
-The provided code is an implementation of the PCMSystemComparator class that contains a method named compareSystems which returns a double value representing the Jaccard coefficient between two PCM (Palladio Component Model) systems. The Jaccard coefficient is a similarity metric used to compare the similarity and diversity of sample sets, in this case, two PCM systems.
+The provided code is an implementation of the `PCMSystemComparator `class that contains a method named `compareSystems `which returns a double value representing the Jaccard coefficient between two PCM (Palladio Component Model) systems. The Jaccard coefficient is a similarity metric used to compare the similarity and diversity of sample sets, in this case, two PCM systems.
 
-The method compareSystems takes two PCM systems (actual and expected) as input and returns a double value that represents the similarity between the two systems. It does so by first using the processComposition method to compare the two systems' composition structures, assembly contexts, provided roles, required roles, and connectors, and determine the number of matching, non-matching, and additional elements between the two systems. It then calculates the Jaccard coefficient based on the number of matching, non-matching, and additional elements, and returns the smaller of the two resulting values (i.e., rA and rB).
+The method `compareSystems `takes two PCM systems (actual and expected) as input and returns a double value that represents the similarity between the two systems. It does so by first using the `processComposition `method to compare the two systems' composition structures, assembly contexts, provided roles, required roles, and connectors, and determine the number of matching, non-matching, and additional elements between the two systems. It then calculates the Jaccard coefficient based on the number of matching, non-matching, and additional elements, and returns the smaller of the two resulting values (i.e., `rA` and `rB`).
 
-The processComposition method first initializes a hashmap (conformingObjects) to store the elements that conform to each other and a SystemComparatorState object (state) to store the matching, non-matching, and additional elements. It then loops through each assembly context, provided role, required role, and connector of the expected PCM system and tries to find a corresponding element in the actual PCM system that matches it. If a corresponding element is found, it is added to the conformingObjects hashmap. The method then loops through the hashmap to determine the number of matching, non-matching, and additional elements and updates the state object accordingly. Finally, the method logs any non-conforming elements.
+The `processComposition `method first initializes a hashmap (`conformingObjects`) to store the elements that conform to each other and a SystemComparatorState object (`state`) to store the matching, non-matching, and additional elements. It then loops through each assembly context, provided role, required role, and connector of the expected PCM system and tries to find a corresponding element in the actual PCM system that matches it. If a corresponding element is found, it is added to the `conformingObjects `hashmap. The method then loops through the hashmap to determine the number of matching, non-matching, and additional elements and updates the `state `object accordingly. Finally, the method logs any non-conforming elements.
 
-In summary, the PCMSystemComparator class provides a way to compare the composition structures, assembly contexts, provided roles, required roles, and connectors of two PCM systems and determine their similarity using the Jaccard coefficient.
+In summary, the `PCMSystemComparator `class provides a way to compare the composition structures, assembly contexts, provided roles, required roles, and connectors of two PCM systems and determine their similarity using the Jaccard coefficient.
 
 ## PCM Allocation & Resource Environment Model Comparison
+Allocation Model and Resource Environment Model are strongly interconnected and therefore we evaluate them together for equality. In other words, the Allocation Model references containers of the Resource Environment Model and specifies the deployment of services. In this case, we consider the Allocation Model as a top level element, which is used as starting point for evaluating equality criteria.
+
+The following code is part of the [PCMDeploymentComparator class](https://github.com/CIPM-tools/CIPM-Pipeline/blob/master/cipm.consistency.root/cipm.consistency.tools.evaluation.accuracy/src/main/java/cipm/consistency/tools/evaluation/accuracy/models/util/PCMDeploymentComparator.java):
+```java
+public class PCMDeploymentComparator {
+
+	// JACCARD COEFFICIENT
+	public double compareAllocations(Allocation actual, Allocation expected) {
+		Map<ResourceContainer, ResourceContainer> actualToExpectedMapping = Maps.newHashMap();
+
+		int matches = 0;
+		int comparisons = 0;
+
+		for (AllocationContext ac1: actual.getAllocationContexts_Allocation()) {
+			boolean any = expected.getAllocationContexts_Allocation().stream()
+				.anyMatch(ac2 -> allocationContextEqual(ac1, ac2, actualToExpectedMapping));
+
+			if (any) {
+				matches++;
+			} else {
+				log.info("Could not find corresponding allocation context for AC with ID '" + ac1.getId() + "'.");
+			}
+		}
+
+		comparisons = expected.getAllocationContexts_Allocation().size() +
+			actual.getAllocationContexts_Allocation().size() - matches;
+
+		// check links
+		Set<String> usedContainerIds = actual.getAllocationContexts_Allocation().stream()
+			.map(ac -> ac.getResourceContainer_AllocationContext().getId()).collect(Collectors.toSet());
+		int linkmatches = 0;
+		int linkcomparisons = 0;
+
+		for (LinkingResource lr1: actual.getTargetResourceEnvironment_Allocation()
+			.getLinkingResources__ResourceEnvironment()) {
+			boolean isConsidered = lr1.getConnectedResourceContainers_LinkingResource().stream()
+				.allMatch(rc -> usedContainerIds.contains(rc.getId()));
+
+			if (isConsidered) {
+				boolean any = expected.getTargetResourceEnvironment_Allocation()
+					.getLinkingResources__ResourceEnvironment().stream()
+					.anyMatch(lr2 -> linkEqual(actualToExpectedMapping, lr1, lr2));
+
+				if (any) {
+					linkmatches++;
+				} else {
+					log.info("Could not find corresponding link for link for ID '" + lr1.getId() + "'.");
+				}
+
+				linkcomparisons++;
+			}
+		}
+
+		return (double)(linkmatches + matches) / (double)(linkcomparisons + comparisons);
+	}
+
+	private boolean linkEqual(Map<ResourceContainer, ResourceContainer> actualToExpectedMapping, LinkingResource lr1,
+		LinkingResource lr2) {
+		if (lr1.getConnectedResourceContainers_LinkingResource().size() == lr2
+			.getConnectedResourceContainers_LinkingResource().size()) {
+			for (ResourceContainer rci: lr1.getConnectedResourceContainers_LinkingResource()) {
+				if (!actualToExpectedMapping.containsKey(rci)) {
+					return false;
+				}
+
+				String mapped = actualToExpectedMapping.get(rci).getId();
+
+				if (!lr2.getConnectedResourceContainers_LinkingResource().stream().anyMatch(am -> {
+						return am.getId().equals(mapped);
+					})) {
+					return false;
+				}
+			}
+
+			return true;
+		}
+
+		return false;
+	}
+
+	private boolean allocationContextEqual(AllocationContext ac1, AllocationContext ac2,
+		Map<ResourceContainer, ResourceContainer> actualToExpectedMapping) {
+		return ac1.getAssemblyContext_AllocationContext().getEncapsulatedComponent__AssemblyContext().getId()
+			.equals(ac2.getAssemblyContext_AllocationContext().getEncapsulatedComponent__AssemblyContext().getId()) &&
+			containerEqual(ac1.getResourceContainer_AllocationContext(), ac1.getAllocation_AllocationContext(),
+				ac2.getResourceContainer_AllocationContext(), ac2.getAllocation_AllocationContext(),
+				actualToExpectedMapping);
+	}
+
+	private boolean containerEqual(ResourceContainer container1, Allocation allocation1, ResourceContainer container2,
+		Allocation allocation2, Map<ResourceContainer, ResourceContainer> actualToExpectedMapping) {
+		if (actualToExpectedMapping.containsKey(container1)) {
+			return actualToExpectedMapping.get(container1) == container2;
+		} else if (actualToExpectedMapping.containsKey(container2)) {
+			return actualToExpectedMapping.get(container2) == container1;
+		}
+
+		Map<String, Integer> acMapping1 = new HashMap<>();
+		Map<String, Integer> acMapping2 = new HashMap<>();
+
+		allocation1.getAllocationContexts_Allocation().stream().forEach(ac -> {
+			if (ac.getResourceContainer_AllocationContext().getId().equals(container1.getId())) {
+				incrementOrAdd(acMapping1,
+					ac.getAssemblyContext_AllocationContext().getEncapsulatedComponent__AssemblyContext().getId(),
+					1);
+			}
+		});
+
+		allocation2.getAllocationContexts_Allocation().stream().forEach(ac -> {
+			if (ac.getResourceContainer_AllocationContext().getId().equals(container2.getId())) {
+				incrementOrAdd(acMapping2,
+					ac.getAssemblyContext_AllocationContext().getEncapsulatedComponent__AssemblyContext().getId(),
+					1);
+			}
+		});
+
+		if (acMapping1.size() == acMapping2.size()) {
+			boolean deploymentEqual = acMapping1.entrySet().stream().allMatch(ent -> {
+				return ent.getValue() == acMapping2.get(ent.getKey());
+			});
+
+			if (deploymentEqual && !actualToExpectedMapping.containsKey(container1)) {
+				actualToExpectedMapping.put(container1, container2);
+				return true;
+			}
+		}
+
+		return false;
+	}
+
+	private void incrementOrAdd(Map<String, Integer> map, String key, int add) {
+		if (map.containsKey(key)) {
+			map.put(key, map.get(key) + add);
+		} else {
+			map.put(key, add);
+		}
+	}
+
+}
+```
